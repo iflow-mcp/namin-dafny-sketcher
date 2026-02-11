@@ -1,17 +1,1 @@
-{
-  "name": "dafny-sketcher",
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "build": "tsc",
-    "start": "node dist/index.js"
-  },
-  "dependencies": {
-    "@cfworker/json-schema": "^4.1.1",
-    "@modelcontextprotocol/sdk": "^1.11.0"
-  },
-  "devDependencies": {
-    "@types/node": "^22.15.3",
-    "typescript": "^5.8.2"
-  }
-}
+{"name": "@iflow-mcp/namin-dafny-sketcher", "version": "1.0.0", "type": "module", "scripts": {"build": "tsc", "start": "node build/index.js"}, "bin": {"iflow-mcp-namin-dafny-sketcher": "./build/index.js"}, "dependencies": {"@cfworker/json-schema": "^4.1.1", "@modelcontextprotocol/sdk": "^1.11.0"}, "devDependencies": {"@types/node": "^22.15.3", "typescript": "^5.8.2"}}

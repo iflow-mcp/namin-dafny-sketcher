@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -53,6 +54,15 @@ function resolveFilePath(relativePath: string): string | null {
 }
 
 async function dafnySketcher(fileInput: string, args: any[]): Promise<string> {
+    // Check if dotnet is available
+    try {
+        if (!existsSync(cli_dll.trim())) {
+            return "Error: DAFNY_SKETCHER_CLI_DLL_PATH not set or DLL file does not exist. Please set the environment variable to the path of the compiled CLI.";
+        }
+    } catch (e) {
+        return "Error: DAFNY_SKETCHER_CLI_DLL_PATH not set or DLL file does not exist. Please set the environment variable to the path of the compiled CLI.";
+    }
+    
     let filePath: string | null = null;
     let isTemp = false;
     
